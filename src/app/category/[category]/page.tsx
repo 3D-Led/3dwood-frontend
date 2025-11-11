@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react';
+import {use, useEffect, useState } from 'react';
 import { ProductService } from '@/services/productService';
 import Header from "../../components/header"
 import Footer from "../../components/footer"
@@ -12,18 +12,19 @@ interface Product {
   imgUrl: string;
 }
 
-export default function CategoryPage({ params }: { params: { category: string } }) {
+export default function CategoryPage({ params }: { params:  Promise<{ category: string }> }) {
+  const { category } = use(params);
   const [products, setProducts] = useState<Product[]>([]);
   const productService = new ProductService();
 
   useEffect(() => {
-    productService.getProductsCategory(params.category)
+    productService.getProductsCategory(category)
       .then((response) => {
         setProducts(response.data)
       }).catch((error) => {
         console.log("Erro ao carregar os item: " + error)
       })
-  }, [params.category]);
+  }, [category]);
 
   const capitalizeFirstLetter = (str: string) => {
     return str.charAt(0).toUpperCase() + str.slice(1);
@@ -34,7 +35,7 @@ export default function CategoryPage({ params }: { params: { category: string } 
       <Header /> 
       <main className="flex flex-col items-center justify-center w-full px-4 py-8">
         <h1 className="text-4xl font-medium text-[#96886E] font-roboto mb-6 text-center">
-          {capitalizeFirstLetter(params.category)}
+          {capitalizeFirstLetter(category)}
         </h1>
 
         <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 w-full max-w-7xl justify-items-center">

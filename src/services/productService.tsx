@@ -6,8 +6,10 @@ export const axiosInstace = axios.create({
 
 export class ProductService{
 
-    getAll(){
-        return axiosInstace.get("")
+    getAll(page = 0, numbersItems = 12){
+        return axiosInstace.get("", { 
+            params: { page, numbersItems } 
+        });
     }
 
     getProductsLaunch(){
