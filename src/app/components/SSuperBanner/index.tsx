@@ -3,33 +3,30 @@
 import { useEffect, useState } from "react";
 import { BannerService } from "@/services/bannerService";
 import Link from "next/link";
+import {Banner} from "@/types/Banner";
 
-interface Banner {
-  imgUrl: string;
-}
 
 export default function ProductRelations({ type }: { type: string }) {
-  const [banner, setBanner] = useState<Banner | null>(null);
-  const bannerService = new BannerService();
+  const [banners, setBanners] = useState<Banner[]>([]);
+
 
   useEffect(() => {
-    bannerService
-      .getAllBanners(type)
-      .then((response) => { 
-        setBanner(response.data[0] || null);
+    BannerService.getAllBanners(type)
+      .then((response) => {
+        setBanners(response);
       })
       .catch((error) => {
         console.log("Erro ao carregar o banner: " + error);
       });
   }, [type]);
 
-  if (!banner) return null;
+  if (!banners) return null;
 
   return (
     <div className="w-full h-[400px] mt-12 flex items-center justify-center overflow-hidden">
       <Link href="">
         <img
-          src={banner.imgUrl}
+          src={banners[0].img_url}
           alt="Banner"
           className="max-w-full max-h-full object-contain"
         />

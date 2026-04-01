@@ -1,12 +1,15 @@
-import axios from "axios";
+import { supabase } from "@/lib/http/client";
+import { Banner } from "@/types/Banner";
 
+export const BannerService = {
+    async getAllBanners(type: string): Promise<Banner[]> {
+        const { data, error } = await supabase
+            .from("wood_banners")
+            .select<'*', Banner>()
+            .eq('type', type);
 
-export const axiosInstace = axios.create({
-    baseURL:`${process.env.NEXT_PUBLIC_API_BASE_URL}`
-})
-export class BannerService{
+        if (error) throw error;
 
-    async getAllBanners(type : string){
-        return axiosInstace.get(`/banner/${type}`)
-    }
-}
+        return data ?? [];
+    },
+};

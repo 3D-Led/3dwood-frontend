@@ -2,24 +2,21 @@
 
 import { useEffect, useState } from "react";
 import { BannerService } from "@/services/bannerService";
+import {Banner} from "@/types/Banner";
 
-interface Banner {
-  imgUrl: string; 
-}
 
 export default function BannerCarousel() {
   const [banners, setBanners] = useState<Banner[]>([]);
   const [current, setCurrent] = useState(0);
-  const bannerService = new BannerService();
 
   useEffect(() => {
-    bannerService.getAllBanners("CARROUSEL")
-      .then((response) => {
-        setBanners(response.data);
-      })
-      .catch((error) => {
-        console.log("Erro ao carregar os banners: " + error);
-      });
+    BannerService.getAllBanners("CARROUSEL")
+        .then((response) => {
+          setBanners(response);
+        })
+        .catch((error) => {
+          console.log("Erro ao carregar os banners: " + error);
+        });
   }, []);
 
   useEffect(() => {
@@ -37,7 +34,7 @@ export default function BannerCarousel() {
       {banners.map((banner, index) => (
         <img
           key={index}
-          src={banner.imgUrl}
+          src={banner.img_url}
           alt={`Banner ${index + 1}`}
           className={`absolute top-0 left-0 w-full h-full object-cover transition-opacity duration-1000 ${
             index === current ? 'opacity-100 z-10' : 'opacity-0 z-0'
