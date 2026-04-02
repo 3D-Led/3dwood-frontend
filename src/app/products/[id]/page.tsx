@@ -5,42 +5,26 @@ import { ProductService } from "@/services/productService";
 import Header from "@/app/components/header";
 import Footer from "@/app/components/footer";
 import SProductRelations from "@/app/components/SProductRelations";
+import {ProductFullDTO, ProductVariationDTO} from "@/types/ProductsDTO";
 
-interface ProductVariation {
-  id: number;
-  description: string;
-  color: string;
-  sku: number;
-  ean: number;
-  size: string;
-  listImgs: string[];
-}
-
-interface Product {
-  id: number;
-  name: string;
-  imgUrl: string;
-  categoryName: string;
-  variations: ProductVariation[];
-}
 
 export default function ProductPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
-  const [product, setProduct] = useState<Product | null>(null);
-  const [selectedVariation, setSelectedVariation] = useState<ProductVariation | null>(null);
+  const [product, setProduct] = useState<ProductFullDTO | null>(null);
+  const [selectedVariation, setSelectedVariation] = useState<ProductVariationDTO | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentImgIndex, setCurrentImgIndex] = useState(0);
 
-  const productService = new ProductService();
 
   useEffect(() => {
-    productService.getById(Number(id))
+    ProductService.getById(Number(id))
       .then((response) => {
-        const prod = response.data;
+        const prod = response;
+        console.log(response)
         setProduct(prod);
-        if (prod.variations?.length > 0) {
-          setSelectedVariation(prod.variations[0]); // Seleciona a primeira variação por padrão
-        }
+          if ("variations" in prod) {
+            setSelectedVariation(prod.variations[0]);
+          }
       })
       .catch((error) => {
         console.error("Erro ao carregar produto: ", error);
@@ -61,7 +45,7 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
 
   const images = selectedVariation?.listImgs?.length
     ? selectedVariation.listImgs
-    : [product.imgUrl];
+    : [product.img_url];
 
   const formatStringWithLineBreaksHTML = (input?: string): string =>
     input ? input.split(";").map(p => p.trim()).join("<br />") : "";
@@ -161,7 +145,7 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
         </div>
 
         {/* Produtos relacionados */}
-        {product.categoryName && <SProductRelations category={product.categoryName} />}
+        {product.categories[0].name && <SProductRelations category={product.categories[0].name} />}
       </div>
 
       <Footer />

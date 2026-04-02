@@ -4,22 +4,14 @@
 import { useEffect, useState } from "react";
 import { ProductService } from "@/services/productService";
 import Link from 'next/link';
-
-interface Product {
-  id: number;
-  name: string;
-  imgUrl: string;
-
-}
+import {ProductsDTO} from "@/types/ProductsDTO";
 
 export default function Launch() {
-  const [products, setProducts] = useState<Product[]>([]);
-   const productService = new ProductService();
-
+  const [products, setProducts] = useState<ProductsDTO[]>([]);
   useEffect(() => {
-    productService.getProductsCategory("lancamentos")
+    ProductService.getProductsCategory("lancamentos")
         .then((response) => {
-          setProducts(Array.isArray(response.data) ? response.data.slice(0,8) : []);
+          setProducts(response.splice(0,4));
         })
         .catch((error) => {
           console.error("Erro ao carregar categorias:", error);
@@ -43,7 +35,7 @@ export default function Launch() {
         <div className="w-full h-64 mb-4 flex items-center justify-center bg-gray-100 rounded">
           <Link href={`/products/${product.id}`}>
             <img
-              src={product.imgUrl}
+              src={product.img_url}
               alt={product.name}
               className="w-full h-60 object-contain rounded-xl mb-3"
               width="300"

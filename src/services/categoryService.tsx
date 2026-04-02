@@ -1,12 +1,14 @@
-import axios from "axios";
-import { Category } from "@/types/Category";
+import {supabase} from "@/lib/http/client";
+import {CategoryDTO} from "@/types/CategoryDTO";
 
-export const axiosInstace = axios.create({
-    baseURL:`${process.env.NEXT_PUBLIC_API_BASE_URL}`
-})
-export default class CategoryService{
+export const CategoryService = {
+    async getAllCategory():Promise<CategoryDTO[]> {
+            const { data, error } = await supabase
+                .from("wood_category")
+                .select<'*', CategoryDTO>()
 
-    async getAll(){
-        return axiosInstace.get("/category")
+            if (error) throw error;
+
+            return data ?? [];
     }
-}
+};

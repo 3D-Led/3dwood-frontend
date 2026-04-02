@@ -5,29 +5,24 @@ import { ProductService } from '@/services/productService';
 import Header from "@/app/components/header"
 import Footer from "@/app/components/footer"
 import Link from 'next/link';
-
-interface Product {
-  id: number;
-  name: string;
-  imgUrl: string;
-}
+import {ProductsDTO} from "@/types/ProductsDTO";
 
 export default function CategoryPage() {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [page, setPage] = useState(0);
+  const [products, setProducts] = useState<ProductsDTO[]>([]);
+  const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(0);
-  const productService = new ProductService();
 
   useEffect(() => {
-    productService.getAll(page)
+    ProductService.getAll(page)
       .then((response) => {
-        setProducts(response.data.content); // se sua API usa Page<Product>
-        setTotalPages(response.data.totalPages);
+        setProducts(response.products);
+        console.log(response)
+        setTotalPages(response.totalPages);
       })
       .catch((error) => { 
         console.log("Erro ao carregar os itens: " + error);
       });
-  }, [page]); // recarrega quando mudar a página
+  }, [page]);
 
   return (
     <>
@@ -46,7 +41,7 @@ export default function CategoryPage() {
               <Link href={`/products/${product.id}`}>
                 <div className="w-full h-64 mb-6 flex items-center justify-center bg-gray-100 rounded">
                   <img
-                    src={product.imgUrl}
+                    src={product.img_url}
                     alt={product.name}
                     loading="lazy"
                     decoding="async"

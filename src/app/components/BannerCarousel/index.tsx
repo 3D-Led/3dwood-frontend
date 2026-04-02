@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { BannerService } from "@/services/bannerService";
-import {Banner} from "@/types/Banner";
+import {BannerDto} from "@/types/BannerDto";
 
 
 export default function BannerCarousel() {
-  const [banners, setBanners] = useState<Banner[]>([]);
+  const [banners, setBanners] = useState<BannerDto[]>([]);
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {

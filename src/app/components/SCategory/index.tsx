@@ -1,22 +1,20 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import CategoryService from "@/services/categoryService";
-import { Category } from "@/types/Category";
+import {CategoryService} from "@/services/categoryService";
+import { CategoryDTO } from "@/types/CategoryDTO";
 
 export default function Scategory() {
-  const [categories, setCategories] = useState<Category[]>([]);
-  const categoryService = new CategoryService();
+  const [categories, setCategories] = useState<CategoryDTO[]>([]);
 
   useEffect(() => {
-    categoryService.getAll()
-      .then((response) => {
-        {/*console.log("Dados recebidos:", response.data);*/ }
-        setCategories(Array.isArray(response.data) ? response.data : []);
-      })
-      .catch((error) => {
-        console.error("Erro ao carregar categorias:", error);
-      });
+    CategoryService.getAllCategory()
+        .then((response) => {
+          setCategories(response);
+        })
+        .catch((err) => {
+          console.error("ERRO:", err);
+        });
   }, []);
 
   const capitalizeFirstLetter = (str: string) => {
@@ -41,7 +39,7 @@ export default function Scategory() {
               <figure>
                 <Link href={`/category/${category.name.toLowerCase()}`}>
                   <img
-                    src={category.imgCategoryUrl}
+                    src={category.img_category_url}
                     alt={category.name}
                     width="300"
                     height="300"

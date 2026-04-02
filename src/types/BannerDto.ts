@@ -1,4 +1,4 @@
-export interface Banner{
+export interface BannerDto {
     img_url: string
     type: string
 }

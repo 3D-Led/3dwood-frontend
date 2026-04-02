@@ -5,22 +5,17 @@ import { ProductService } from '@/services/productService';
 import Header from "../../components/header"
 import Footer from "../../components/footer"
 import Link from 'next/link';
+import {ProductsDTO} from "@/types/ProductsDTO";
 
-interface Product {
-  id: number;
-  name: string;
-  imgUrl: string;
-}
 
 export default function CategoryPage({ params }: { params:  Promise<{ category: string }> }) {
   const { category } = use(params);
-  const [products, setProducts] = useState<Product[]>([]);
-  const productService = new ProductService();
+  const [products, setProducts] = useState<ProductsDTO[]>([]);
 
   useEffect(() => {
-    productService.getProductsCategory(category)
+    ProductService.getProductsCategory(category)
       .then((response) => {
-        setProducts(response.data)
+        setProducts(response)
       }).catch((error) => {
         console.log("Erro ao carregar os item: " + error)
       })
@@ -47,7 +42,7 @@ export default function CategoryPage({ params }: { params:  Promise<{ category: 
               <Link href={`/products/${product.id}`}>
                 <div className="w-full h-64 mb-6 flex items-center justify-center bg-gray-100 rounded">
                   <img
-                    src={product.imgUrl}
+                    src={product.img_url}
                     alt={product.name}
                     className="max-h-full object-contain"
                   />

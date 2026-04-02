@@ -1,11 +1,11 @@
 import { supabase } from "@/lib/http/client";
-import { Banner } from "@/types/Banner";
+import { BannerDto } from "@/types/BannerDto";
 
 export const BannerService = {
-    async getAllBanners(type: string): Promise<Banner[]> {
+    async getAllBanners(type: string): Promise<BannerDto[]> {
         const { data, error } = await supabase
             .from("wood_banners")
-            .select<'*', Banner>()
+            .select<'*', BannerDto>()
             .eq('type', type);
 
         if (error) throw error;

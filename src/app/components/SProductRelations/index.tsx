@@ -1,26 +1,19 @@
-// components/ProductRelations.tsx
 "use client";
 
 import { useEffect, useState } from "react";
 import { ProductService } from "@/services/productService";
 import Link from 'next/link';
+import {ProductsDTO} from "@/types/ProductsDTO";
 
-interface Product {
-  id: number;
-  name: string;
-  imgUrl: string;
-
-}
 
 export default function ProductRelations({ category }: { category: string }) {
-  const [products, setProducts] = useState<Product[]>([]);
-   const productService = new ProductService();
+  const [products, setProducts] = useState<ProductsDTO[]>([]);
 
   useEffect(() => {
     console.log(category)
-    productService.getProductsCategory(category)
+   ProductService.getProductsCategory(category)
         .then((response) => {
-          setProducts(Array.isArray(response.data) ? response.data.slice(0,4) : []);
+          setProducts(response.slice(0,4));
         })
         .catch((error) => {
           console.error("Erro ao carregar categorias:", error);
@@ -39,7 +32,7 @@ export default function ProductRelations({ category }: { category: string }) {
               >
                 <div className="flex items-center justify-center  ">
                   <Link href={`/products/${product.id}`}>
-                    <img src={product.imgUrl} alt={product.name} className="max-h-full object-contain"/>
+                    <img src={product.img_url} alt={product.name} className="max-h-full object-contain"/>
                   </Link>
                 </div>
                 <div>
