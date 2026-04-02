@@ -20,10 +20,11 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
     ProductService.getById(Number(id))
       .then((response) => {
         const prod = response;
-        console.log(response)
+        const firstVariation = prod?.variations?.[0];
+
         setProduct(prod);
-          if ("variations" in prod) {
-            setSelectedVariation(prod.variations[0]);
+          if (firstVariation) {
+            setSelectedVariation(firstVariation);
           }
       })
       .catch((error) => {
